@@ -1,0 +1,17 @@
+#run dock compose up -d to provide postgres database
+services:
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: l21s-postgres
+    environment:
+      POSTGRES_DB: casestudy
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

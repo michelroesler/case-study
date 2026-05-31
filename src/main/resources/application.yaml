@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: casestudy
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:casestudy}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:admin}
+    jpa:
+      hibernate:
+        ddl-auto: update
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8090
